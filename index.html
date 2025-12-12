@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KOTA SHALINI - Dynamic Professional Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* --- ⚪️ DYNAMIC BLUE & WHITE PALETTE --- */
+        :root {
+            --bg-page: #F5F7FA;        /* Very Light Blue/Gray Background (Full Screen) */
+            --bg-section: #FFFFFF;     /* Crisp White Content Blocks */
+            --text-dark: #2c3e50;      /* Deep Navy Text */
+            --accent-color: #00BFFF;   /* Vibrant Sky Blue Accent (Modern & Clean) */
+            --border-color: #DDDDDD;   /* Light Gray Separator */
+            --font-serif: 'Georgia', Times, serif; 
+            --font-sans: 'Verdana', sans-serif;    
+            --max-width: 1000px;
+        }
+
+        /* Define a subtle fade-in animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            /* Keep transition short for sharp animation response */
+            transition: all 0.25s ease-in-out; 
+            scroll-behavior: smooth; 
+        }
+
+        body {
+            font-family: var(--font-serif);
+            line-height: 1.7; 
+            color: var(--text-dark);
+            background-color: var(--bg-page); /* Full screen color */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-bottom: 60px;
+        }
+
+        /* --- STICKY NAVIGATION BAR --- */
+        .nav-bar {
+            background-color: var(--bg-section); 
+            padding: 18px 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15); /* Sharper shadow */
+            width: 100%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            text-align: center;
+        }
+
+        .nav-bar a {
+            font-family: var(--font-sans);
+            color: var(--text-dark);
+            text-decoration: none;
+            margin: 0 25px;
+            font-size: 1em;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .nav-bar a:hover {
+            color: var(--accent-color);
+        }
+
+        /* --- CONTENT WRAPPER --- */
+        .content-wrapper {
+            width: 90%;
+            max-width: var(--max-width);
+            margin-top: 40px; 
+            padding: 0 20px;
+        }
+        
+        /* --- HEADER / NAME & TITLE (Hero Section) --- */
+        .cv-header {
+            text-align: center;
+            padding: 60px 0;
+            margin-bottom: 50px;
+            border-bottom: 3px solid var(--accent-color);
+            animation: fadeIn 1s ease-out; /* Hero animation */
+        }
+
+        .cv-header h1 {
+            font-family: var(--font-serif);
+            font-size: 4.5em; /* Slightly larger name */
+            color: var(--text-dark);
+            margin-bottom: 5px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .cv-header .title {
+            font-family: var(--font-sans);
+            font-size: 1.8em;
+            color: var(--accent-color);
+            font-style: normal; /* Less italic, more modern */
+            font-weight: 300;
+        }
+
+        /* --- SECTION STYLES (Content Blocks) --- */
+        .cv-section {
+            background-color: var(--bg-section); 
+            padding: 40px; /* Generous padding */
+            margin-bottom: 30px;
+            border-radius: 8px; /* Modern rounding */
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+            /* Applied to each section to make them fade in as you scroll */
+            animation: fadeIn 0.8s ease-out 0.1s backwards;
+        }
+        
+        .cv-section:hover {
+            transform: translateY(-4px); /* Subtle lift on hover */
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2); 
+        }
+
+        .section-title {
+            font-family: var(--font-sans); 
+            font-size: 1.6em;
+            color: var(--accent-color); /* Title color is accent blue */
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            font-weight: 700;
+            border-bottom: 2px solid var(--accent-color);
+            text-align: left;
+        }
+
+        .section-title i {
+            color: var(--accent-color);
+            margin-right: 10px;
+        }
+        
+        .cv-section p {
+            font-size: 1.05em;
+            color: #444; /* Slightly lighter body text for contrast */
+            text-align: justify;
+        }
+
+        /* --- SKILLS & LANGUAGE LISTS (Chip Style) --- */
+        .cv-section ul {
+            list-style: none;
+            padding-left: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            text-align: left;
+        }
+
+        .cv-section ul li {
+            font-family: var(--font-sans);
+            background-color: var(--bg-page); 
+            color: var(--text-dark);
+            padding: 8px 15px;
+            border-radius: 20px; /* Pill shape for modern feel */
+            font-weight: 500;
+            font-size: 0.95em;
+            border: 1px solid var(--border-color);
+        }
+        
+        .cv-section ul li:hover {
+            background-color: var(--accent-color);
+            color: var(--text-light); 
+            transform: scale(1.05);
+        }
+
+        /* --- EDUCATION SECTION --- */
+        .education-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0; /* More spacing */
+            border-bottom: 1px dashed var(--border-color);
+            text-align: left;
+        }
+        
+        .education-item .date {
+            font-weight: 600;
+            color: var(--accent-color);
+            flex-shrink: 0;
+            margin-right: 30px;
+        }
+        
+        /* --- CONTACT DETAILS (Functional Links) --- */
+        .contact-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            justify-content: space-between; 
+            padding-top: 10px;
+        }
+
+        .contact-details a {
+            font-family: var(--font-sans);
+            color: var(--text-dark);
+            text-decoration: none;
+            padding-bottom: 2px;
+            font-weight: 500;
+        }
+        
+        .contact-details a:hover {
+            color: var(--accent-color);
+            border-bottom: 2px solid var(--accent-color);
+        }
+        
+        .contact-details i {
+            color: var(--accent-color);
+            margin-right: 10px;
+        }
+
+        /* --- RESPONSIVENESS --- */
+        @media (max-width: 768px) {
+            .content-wrapper {
+                padding: 0 10px;
+            }
+            .cv-header h1 {
+                font-size: 3em;
+            }
+            .nav-bar a {
+                margin: 0 10px;
+            }
+            .cv-section {
+                padding: 25px;
+            }
+            .education-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .education-item .course {
+                text-align: left;
+                margin-top: 5px;
+            }
+            .contact-details {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <nav class="nav-bar">
+        <a href="#about">About Me</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact Me</a>
+    </nav>
+
+    <div class="content-wrapper">
+        
+        <header class="cv-header">
+            <h1>KOTA SHALINI</h1>
+            <p class="title">Electronics and Communication Engineering Student</p>
+        </header>
+
+        <div class="cv-body">
+
+            <section class="cv-section section-about" id="about">
+                <h2 class="section-title"><i class="fas fa-user-tie"></i> ABOUT ME</h2>
+                <p>A driven Electronics and Communication Engineering student with a strong foundation in circuits designing and programming. I am passionate about utilizing both hardware and software technologies to build innovative solutions that create real-world impact.</p>
+            </section>
+
+            <section class="cv-section section-skills" id="skills">
+                <h2 class="section-title"><i class="fas fa-tools"></i> Core Technical Skills</h2>
+                <ul>
+                    <li>Raspberry Pi/ESP32 integration.</li>
+                    <li>Programming: C & Python.</li>
+                    <li>Circuits designing foundation.</li>
+                </ul>
+            </section>
+            
+            <section class="cv-section section-education" id="education">
+                <h2 class="section-title"><i class="fas fa-graduation-cap"></i> EDUCATION</h2>
+                
+                <div class="education-item">
+                    <p class="date">2024 - present</p>
+                    <p class="course">SR University - B.Tech ECE</p>
+                </div>
+
+                <div class="education-item">
+                    <p class="date">+2 intermediate</p>
+                    <p class="course">RESONANCE - MPC</p>
+                </div>
+                
+                <div class="education-item">
+                    <p class="date">Schooling</p>
+                    <p class="course">KTS - Warangal</p>
+                </div>
+
+            </section>
+
+            <section class="cv-section section-language">
+                <h2 class="section-title"><i class="fas fa-language"></i> Language</h2>
+                <ul>
+                    <li>Native Telugu</li>
+                    <li>English</li>
+                    <li>Spanish</li>
+                </ul>
+            </section>
+
+             <section class="cv-section section-contact-bottom" id="contact">
+                <h2 class="section-title"><i class="fas fa-id-badge"></i> CONTACT ME</h2>
+                <div class="contact-details">
+                    <p><i class="fas fa-envelope"></i> <a href="mailto:shalinikota@gmail.com">shalinikota@gmail.com</a></p>
+                    
+                    <p><i class="fab fa-linkedin"></i> <a href="https://www.linkedin.com/in/kota-shalini-98b691331/" target="_blank">LinkedIn Profile</a></p>
+                    
+                    <p><i class="fas fa-map-marker-alt"></i> warangal, telangana</p>
+                </div>
+            </section>
+
+        </div> 
+    </div>
+</body>
+</html>
